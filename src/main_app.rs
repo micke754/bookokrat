@@ -3285,12 +3285,12 @@ impl App {
             KeyCode::Char('k') | KeyCode::Up => {
                 self.scroll_up();
             }
-            KeyCode::Char('h') => {
+            KeyCode::Char('h') | KeyCode::Left => {
                 if !self.handle_key_sequence('h') {
                     let _ = self.navigate_chapter_relative(ChapterDirection::Previous);
                 }
             }
-            KeyCode::Char('l') => {
+            KeyCode::Char('l') | KeyCode::Right => {
                 let _ = self.navigate_chapter_relative(ChapterDirection::Next);
             }
             KeyCode::Char('i') if key.modifiers.contains(KeyModifiers::CONTROL) => {
